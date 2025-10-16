@@ -1,0 +1,121 @@
+{
+
+  "endpoints": {
+    "/api/register": {
+      "method": "POST",
+      "description": "Register a new user",
+      "request": {
+        "body": {
+          "username": "string", 
+          "password": "string",
+          "phone": "string"
+        }
+      },
+      "response": {
+        "success": true,
+        "user_id": 10,
+        "message": "Registration successful"
+      }
+    },
+    "/api/login": {
+      "method": "POST",
+      "description": "Login and get JWT token",
+      "request": {
+        "username": "string",
+        "password": "string"
+      },
+      "response": {
+        "token": "<JWT token>"
+      }
+    },
+
+    "/api/products": {
+      "method": "GET",
+      "description": "Get all products",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJ1c2VybmFtZSI6ImFkbWluIiwiZXhwIjoxNzAwMDAwMDAwfQ.abc123sampletoken"
+        }
+      },
+      "response": {
+        "success": true,
+        "data": [
+          {
+            "id": 1,
+            "name": "Product Name",
+            "price": 10.0,
+            "quantity": 5,
+            "categorys_id": 2,
+            "images": "[\"img1.jpg\"]"
+          }
+        ]
+      }
+    },
+    "/api/categories": {
+      "method": "GET",
+      "description": "Get all categories",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJ1c2VybmFtZSI6ImFkbWluIiwiZXhwIjoxNzAwMDAwMDAwfQ.abc123sampletoken"
+        }
+      },
+      "response": {
+        "success": true,
+        "data": [
+          {
+            "id": 2,
+            "name": "Snacks",
+            "descriptin": "Chips, cookies, etc."
+          }
+        ]
+      }
+    },
+
+    "/api/products/filter": {
+      "method": "GET",
+      "description": "Get products filtered by category ID",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJ1c2VybmFtZSI6ImFkbWluIiwiZXhwIjoxNzAwMDAwMDAwfQ.abc123sampletoken"
+        },
+        "query": {
+          "category_id": "integer"
+        }
+      },
+      "response": {
+        "success": true,
+        "data": [
+          {
+            "id": 1,
+            "name": "Product Name",
+            "price": 10.0,
+            "quantity": 5,
+            "categorys_id": 2,
+            "images": "[\"img1.jpg\"]"
+          }
+        ]
+      }
+    },
+
+    "/api/order": {
+      "method": "POST",
+      "description": "Create an order",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJ1c2VybmFtZSI6ImFkbWluIiwiZXhwIjoxNzAwMDAwMDAwfQ.abc123sampletoken"
+        },
+        "items": [
+          { "product_id": 1, "quantity": 2 }
+        ],
+        "payment": "cash",
+        "user_id": 1
+      },
+      "response": {
+        "success": true,
+        "order_ids": [123]
+      }
+    }
+
+    
+  }
+}

@@ -1,0 +1,53 @@
+# Composer
+/vendor/
+/composer.lock
+
+# Node
+/node_modules/
+
+# Editor/OS files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs and runtime
+/app/error_debug.log
+/logs/
+*.log
+
+# Uploaded images (ignore product uploads) but keep project logo
+/public/assets/images/
+!public/assets/images/mvlogo.jpg
+
+# Cache, sessions, build artifacts
+.phpunit.result.cache
+/tests/_output
+
+# PHPUnit
+.phpunit.cache
+
+# Backup files
+*.bak
+*.swp
+
+# Ignore user-specific config
+config/*.local.php
+
+# Ignore generated files
+/public/storage/
+
+# Ignore secrets
+secrets.json
+
+# OS-specific
+ehthumbs.db
+Icon?
+
+# Allow listing of important files
+!/public/assets/images/.gitkeep
